@@ -1,0 +1,52 @@
+<!-- Name: Saad Jahangir -->
+<!-- Reg No: UW-23-CY-BS-043 -->
+<!-- Purpose: Feedback form with validation -->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Feedback</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+
+<body class="container mt-5">
+
+<h2>Feedback</h2>
+
+<form onsubmit="return validateFeedback()">
+
+    <input type="text" id="name" class="form-control mb-2" placeholder="Name">
+    <textarea id="comments" class="form-control mb-2" placeholder="Comments"></textarea>
+
+    <select id="rating" class="form-control mb-3">
+        <option value="">Select Rating</option>
+        <option>Excellent</option>
+        <option>Good</option>
+        <option>Average</option>
+    </select>
+
+    <button class="btn btn-primary">Submit</button>
+
+</form>
+
+<br>
+<a href="dashboard.html" class="btn btn-secondary">Back to Dashboard</a>
+
+<script>
+function validateFeedback(){
+    let name = document.getElementById("name").value;
+    let comments = document.getElementById("comments").value;
+    let rating = document.getElementById("rating").value;
+
+    if(name=="" || comments=="" || rating==""){
+        alert("All fields required");
+        return false;
+    }
+
+    alert("Feedback submitted successfully!");
+    return false;
+}
+</script>
+
+</body>
+</html>
